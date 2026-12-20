@@ -126,6 +126,13 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
+  services.cron = {
+    enable = true;
+    systemCronJobs = [
+      "0 5 * * * root /run/current-system/sw/bin/shutdown -r now"
+    ];
+  };
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
